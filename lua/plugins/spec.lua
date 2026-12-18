@@ -47,6 +47,40 @@ return {
     },
   },
 
+  -- LSP 微调：Python 将 import 整理交给 Ruff，保留 Pyright 类型检查
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        pyright = {
+          settings = {
+            pyright = {
+              disableOrganizeImports = true,
+            },
+          },
+        },
+      },
+    },
+  },
+
+  -- 格式化微调：仅在项目存在 Oxfmt 配置时才启用 oxfmt（与旧项目 Prettier 按配置自动隔离）
+  {
+    "stevearc/conform.nvim",
+    optional = true,
+    opts = {
+      formatters = {
+        oxfmt = {
+          condition = function(_, ctx)
+            return vim.fs.find(
+              { ".oxfmtrc.json", ".oxfmtrc.jsonc", "oxfmt.config.ts" },
+              { path = ctx.filename, upward = true }
+            )[1] ~= nil
+          end,
+        },
+      },
+    },
+  },
+
   -- 禁用一些你可能不需要的默认插件
   -- { "folke/flash.nvim", enabled = false },
   -- { "echasnovski/mini.pairs", enabled = false },

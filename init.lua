@@ -1,7 +1,2 @@
--- Bootstrap LazyVim
+-- Bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
-
--- Load your custom configurations
-require("core.options")
-require("core.keymaps")
-require("core.autocmds")

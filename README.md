@@ -77,13 +77,12 @@ nvim
 ├── lazyvim.json             # 🛠️ LazyVim 语言包及配置记录
 └── lua/
     ├── config/
-    │   └── lazy.lua         # 💤 lazy.nvim 引导及 LazyVim 注册
-    ├── core/
+    │   ├── lazy.lua         # 💤 lazy.nvim 引导及 LazyVim 注册
     │   ├── options.lua      # ⚙️ 基础选项 (行号、缩进、剪贴板、Neovide 专属配置等)
     │   ├── keymaps.lua      # ⌨️ 全局自定义快捷键
     │   └── autocmds.lua     # 🔄 自动命令
     └── plugins/
-        └── spec.lua         # 🔌 自定义插件配置 (主题、状态栏等)
+        └── spec.lua         # 🔌 自定义插件配置 (主题、状态栏、LSP 微调等)
 ```
 
 ## ⌨️ 常用键位 (Keybindings)
@@ -94,9 +93,8 @@ nvim
 | :---: | :--- | :--- |
 | **Insert** | `jk` | 快速退回 Normal 模式 |
 | **Visual** | `J` / `K` | 上下移动当前选中的行块 |
-| **Normal** | `<leader>sv` | 垂直分屏 (Vertical Split) |
-| **Normal** | `<leader>sh` | 水平分屏 (Horizontal Split) |
-| **Normal** | `<leader>nh` | 清除搜索高亮 (No Highlight) |
+| **Normal** | `<leader>\|` / `<leader>-` | 垂直 / 水平分屏 (LazyVim 默认) |
+| **Normal** | `<Esc>` | 清除搜索高亮 (LazyVim 默认) |
 
 *💡 提示：更多 LazyVim 默认键位，请在 Normal 模式下直接按下 `<Space>` 唤出 `which-key` 菜单进行查看。*
 
