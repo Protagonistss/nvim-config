@@ -48,11 +48,32 @@ return {
   },
 
   -- LSP 微调：Python 将 import 整理交给 Ruff，保留 Pyright 类型检查
+  -- 优先以 uv.lock / pyrightconfig.json 定位 monorepo 根目录，并自动使用根目录 .venv
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
         pyright = {
+          root_markers = {
+            { "pyrightconfig.json", "uv.lock" },
+            { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile" },
+            ".git",
+          },
+          before_init = function(_, config)
+            local root_dir = config.root_dir
+            if not root_dir then
+              return
+            end
+            local is_win = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
+            local venv_python = root_dir .. (is_win and "/.venv/Scripts/python.exe" or "/.venv/bin/python")
+            if vim.uv.fs_stat(venv_python) then
+              config.settings = config.settings or {}
+              config.settings.python = config.settings.python or {}
+              if not config.settings.python.pythonPath then
+                config.settings.python.pythonPath = venv_python
+              end
+            end
+          end,
           settings = {
             pyright = {
               disableOrganizeImports = true,
